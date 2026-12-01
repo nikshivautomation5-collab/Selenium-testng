@@ -1,0 +1,36 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Selenium TestNG Automation Suite"
+       parallel="methods"
+       thread-count="2"
+       verbose="2"
+       preserve-order="true">
+
+    <!-- Execution parameters -->
+    <parameter name="environment" value="QA"/>
+    <parameter name="testMessage" value="Hello TestNG"/>
+
+    <!-- TestNG listeners -->
+    <listeners>
+
+        <!-- Default TestNG email report -->
+        <listener class-name="org.testng.reporters.EmailableReporter2"/>
+
+        <!-- Retry failed test cases -->
+        <listener class-name="com.demo.listeners.RetryListener"/>
+
+        <!-- ExtentReports and Allure listener -->
+        <listener class-name="com.demo.listeners.TestListener"/>
+
+    </listeners>
+
+    <!-- Automatically discover test classes in this package -->
+    <test name="All Automation Test Classes">
+
+        <packages>
+            <package name="com.demo.tests"/>
+        </packages>
+
+    </test>
+
+</suite>

@@ -1,0 +1,19 @@
+# Maven generated files
+target/
+
+# Allure generated files and runtime
+.allure/
+allure-results/
+allure-report/
+
+# Test execution reports
+test-output/
+reports/
+logs/
+screenshots/
+
+# Log files
+*.log
+
+# Eclipse temporary files
+.metadata/
